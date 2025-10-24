@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Our Love Story — Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-top: #fff1f6;
+    --bg-bottom: #fff7ee;
+    --accent: #ff4b96;
+    --accent-2: #ff9fc6;
+    --glass: rgba(255,255,255,0.75);
+    --muted: #6b5560;
+    --card-shadow: 0 20px 60px rgba(39,16,22,0.06);
+    --soft-shadow: 0 8px 30px rgba(39,16,22,0.04);
+    --max-w: 1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:
+    radial-gradient(800px 400px at 10% 10%, rgba(255,107,129,0.06), transparent),
+    linear-gradient(180deg,var(--bg-top),var(--bg-bottom));
+    color:#2f2226;-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+  a{color:inherit}
+  main{max-width:var(--max-w);margin:34px auto;padding:28px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.88));box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+
+  /* header */
+  header{display:flex;align-items:center;gap:18px;padding:10px 8px 26px}
+  .badge{width:98px;height:98px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff2f7,#fff7f3);box-shadow:0 10px 40px rgba(255,107,129,0.06);border:1px solid rgba(255,255,255,0.6)}
+  .badge svg{width:70%;height:70%}
+  .title{flex:1}
+  .title h1{margin:0;font-family:'Sacramento',cursive;font-size:44px;color:var(--accent);text-shadow:0 10px 36px rgba(255,107,150,0.08);letter-spacing:0.6px}
+  .title p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+  /* counter card */
+  .counter-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.9));box-shadow:var(--soft-shadow);border:1px solid rgba(255,255,255,0.6)}
+  .pills{display:flex;gap:12px;flex-wrap:wrap;flex:1;align-items:center}
+  .pill{
+    min-width:110px;
+    background:linear-gradient(180deg,#ffffff,#fff6fb);
+    border-radius:14px;padding:14px 12px;text-align:center;border:1px solid rgba(255,107,150,0.06);
+    box-shadow: 0 10px 30px rgba(255,107,150,0.04);
+    transform-origin:center;
+    transition:transform .28s, box-shadow .28s;
+  }
+  .pill:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 20px 50px rgba(255,107,150,0.09)}
+  .pill .num{font-weight:700;font-size:20px;color:#2b2226}
+  .pill .lbl{font-size:12px;color:var(--muted);margin-top:6px}
+  .meta{min-width:230px;text-align:center;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#fff7fb,#fff3f8);border:1px solid rgba(255,107,150,0.04);box-shadow:inset 0 1px 0 rgba(255,255,255,0.6)}
+  .meta .since{font-weight:600;color:var(--accent)}
+  .meta .sub{font-size:13px;color:var(--muted);margin-top:6px}
+
+  /* progress ring */
+  .ring-wrap{width:86px;height:86px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#fff,#fff9fb);box-shadow:0 10px 30px rgba(255,107,150,0.04);border:1px solid rgba(255,255,255,0.7)}
+  svg.ring{transform:rotate(-90deg)}
+
+  /* gallery */
+  .gallery-card{margin-top:22px;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.92));border:1px solid rgba(255,255,255,0.6);box-shadow:var(--soft-shadow)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .gallery-grid img{width:100%;height:340px;object-fit:cover;border-radius:12px;box-shadow:0 18px 40px rgba(35,18,22,0.04);transition:transform .34s,filter .34s}
+  .gallery-grid img:hover{transform:translateY(-8px) scale(1.02);filter:saturate(1.05);cursor:pointer}
+  @media(max-width:880px){ .gallery-grid{grid-template-columns:1fr} .gallery-grid img{height:220px} .pill{min-width:88px} .meta{min-width:100%} }
+
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+
+  /* modal */
+  .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:9999;background:linear-gradient(0deg, rgba(5,3,6,0.6), rgba(5,3,6,0.6));opacity:0;pointer-events:none;transition:opacity .18s}
+  .modal.open{opacity:1;pointer-events:auto}
+  .modal .inner{max-width:92%;max-height:92%;border-radius:12px;overflow:hidden}
+  .modal img{display:block;width:100%;height:auto}
+
+  /* particles and hearts */
+  .particle{position:fixed;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:0.9}
+  .heart{position:fixed;width:18px;height:18px;pointer-events:none;font-size:18px;transform:translate(-50%,-50%);opacity:0.95}
+
+  /* sparkle cursor */
+  .spark{position:fixed;pointer-events:none;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd0e6);mix-blend-mode:screen;opacity:0.95;z-index:9999}
+
+  /* sticker container */
+  .sticker{position:fixed;pointer-events:none;z-index:50;filter:drop-shadow(0 20px 50px rgba(255,107,150,0.12))}
+  .sticker img{display:block;width:100%;height:auto}
+
+  /* subtle entrance */
+  .fade-in{animation:appear .7s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main class="fade-in" id="app">
+  <header>
+    <div class="badge" aria-hidden>
+      <!-- tiny decorative badge (heart + shimmer) -->
+      <svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#fff3f8"/><stop offset="1" stop-color="#ffeaf2"/></linearGradient></defs>
+        <rect width="64" height="64" rx="12" fill="url(#lg)"/>
+        <path d="M32 18c6-8 18-6 18 4 0 12-18 20-18 28 0-8-18-16-18-28 0-10 12-12 18-4z" fill="#ffdfee" transform="translate(5,0)"/>
+        <circle cx="46" cy="16" r="4" fill="#ff8fb2"/>
+      </svg>
+    </div>
+    <div class="title">
+      <h1>Our Love Story</h1>
+      <p class="tiny">Counting every month, day, hour, minute & second — started 23 July 2025</p>
+    </div>
+  </header>
+
+  <section class="counter-wrap" aria-label="Relationship duration">
+    <div class="pills" id="pills">
+      <div class="pill">
+        <div class="num" id="months">0</div>
+        <div class="lbl">Months</div>
+      </div>
+      <div class="pill">
+        <div class="num" id="days">0</div>
+        <div class="lbl">Days</div>
+      </div>
+      <div class="pill">
+        <div class="num" id="hours">00</div>
+        <div class="lbl">Hours</div>
+      </div>
+      <div class="pill">
+        <div class="num" id="minutes">00</div>
+        <div class="lbl">Minutes</div>
+      </div>
+      <div class="pill">
+        <div class="num" id="seconds">00</div>
+        <div class="lbl">Seconds</div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div class="ring-wrap" title="month progress">
+        <svg class="ring" viewBox="0 0 36 36" width="72" height="72" aria-hidden>
+          <defs>
+            <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff7aa3"/><stop offset="1" stop-color="#ffb6d0"/></linearGradient>
+          </defs>
+          <path d="M18 2a16 16 0 1 0 0 32" fill="none" stroke="#f6dfe8" stroke-width="4" stroke-linecap="round"/>
+          <path id="prog" d="M18 2a16 16 0 1 0 0 32" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" />
+        </svg>
+      </div>
+
+      <div class="meta">
+        <div class="since">Together Since</div>
+        <div class="sub">23 July 2025 · 00:00</div>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted)">Tip: click any photo to open full view</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-card">
+    <h2 style="margin:0 0 12px;color:var(--accent)">Memories</h2>
+    <div class="gallery-grid" id="gallery">
+      <!-- CORRECT i.ibb.co links (no extra .com) -->
+      <img src="https://i.ibb.co/dJt6gr2N/IMG-20251024-WA0002.jpg" alt="Memory 1" data-full="https://i.ibb.co/dJt6gr2N/IMG-20251024-WA0002.jpg" loading="lazy">
+      <img src="https://i.ibb.co/HLJM7PcK/IMG-20251024-WA0003.jpg" alt="Memory 2" data-full="https://i.ibb.co/HLJM7PcK/IMG-20251024-WA0003.jpg" loading="lazy">
+      <img src="https://i.ibb.co/S7fCKM6c/IMG-20251024-WA0004.jpg" alt="Memory 3" data-full="https://i.ibb.co/S7fCKM6c/IMG-20251024-WA0004.jpg" loading="lazy">
+      <img src="https://i.ibb.co/KxbMWJqS/IMG-20251024-WA0006.jpg" alt="Memory 4" data-full="https://i.ibb.co/KxbMWJqS/IMG-20251024-WA0006.jpg" loading="lazy">
+    </div>
+  </section>
+
+  <footer>© 2025 — Made with care ✨</footer>
+</main>
+
+<!-- modal -->
+<div id="modal" class="modal" aria-hidden="true" role="dialog">
+  <div class="inner" id="modalInner"><img id="modalImg" src="" alt="Full"></div>
+</div>
+
+<!-- stickers: using reliable GIPHY GIF endpoints (likely to render) -->
+<div id="stickers">
+  <div class="sticker" id="stk1" style="left:6%;bottom:-12vh;width:92px;height:92px">
+    <img src="https://media.giphy.com/media/VbnUQpnihPSIgIXuZv/giphy.gif" alt="Hello Kitty 1" />
+  </div>
+  <div class="sticker" id="stk2" style="left:38%;bottom:-10vh;width:116px;height:116px">
+    <img src="https://media.giphy.com/media/3ohhwzKpiy8WQlg3Bu/giphy.gif" alt="Hello Kitty 2" />
+  </div>
+  <div class="sticker" id="stk3" style="left:70%;bottom:-14vh;width:96px;height:96px">
+    <img src="https://media.giphy.com/media/l1J9u3TZfpmeDLkDq/giphy.gif" alt="Hello Kitty 3" />
+  </div>
+</div>
+
+<script>
+/* -------------------- Accurate months/days/hours/min/sec -------------------- */
+const START = new Date(2025,6,23,0,0,0); // July is month 6 (0-index)
+const monthsEl = document.getElementById('months');
+const daysEl = document.getElementById('days');
+const hoursEl = document.getElementById('hours');
+const minsEl = document.getElementById('minutes');
+const secsEl = document.getElementById('seconds');
+const progPath = document.getElementById('prog');
+
+function computeDiff(start, now) {
+  // Compute whole months passed
+  let months = (now.getFullYear() - start.getFullYear())*12 + (now.getMonth() - start.getMonth());
+  // create a candidate date advanced by that many months
+  let candidate = new Date(start.getTime());
+  candidate.setMonth(candidate.getMonth() + months);
+  // if candidate > now, step back
+  if (candidate > now) {
+    months--;
+    candidate = new Date(start.getTime());
+    candidate.setMonth(candidate.getMonth() + months);
+  }
+  // remaining ms after months
+  let delta = now - candidate;
+  const days = Math.floor(delta / (1000*60*60*24));
+  delta -= days * (1000*60*60*24);
+  const hours = Math.floor(delta / (1000*60*60));
+  delta -= hours * (1000*60*60);
+  const minutes = Math.floor(delta / (1000*60));
+  delta -= minutes * (1000*60);
+  const seconds = Math.floor(delta / 1000);
+  return { months, days, hours, minutes, seconds, candidate };
+}
+
+function updateCounter() {
+  const now = new Date();
+  const d = computeDiff(START, now);
+  monthsEl.textContent = d.months;
+  daysEl.textContent = d.days;
+  hoursEl.textContent = String(d.hours).padStart(2,'0');
+  minsEl.textContent = String(d.minutes).padStart(2,'0');
+  secsEl.textContent = String(d.seconds).padStart(2,'0');
+
+  // update ring progress = portion of current month passed
+  // find number of days in the month following candidate
+  const nextMonth = new Date(d.candidate.getTime());
+  nextMonth.setMonth(nextMonth.getMonth() + 1);
+  const monthLengthMs = nextMonth - d.candidate;
+  const passedMs = (new Date()) - d.candidate;
+  let pct = Math.max(0, Math.min(1, passedMs / monthLengthMs));
+  // set stroke-dasharray (36 circumference approximated -> use 100 scale)
+  const dash = pct * 100;
+  progPath.setAttribute('stroke-dasharray', `${dash} 100`);
+}
+updateCounter();
+setInterval(updateCounter, 1000);
+
+/* -------------------- Gallery modal -------------------- */
+const gallery = document.getElementById('gallery');
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+gallery.addEventListener('click', (e)=>{
+  const img = e.target.closest('img');
+  if(!img) return;
+  modalImg.src = img.dataset.full || img.src;
+  modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+});
+modal.addEventListener('click', (e)=>{
+  if(e.target === modal || e.target === modalImg) {
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); modalImg.src='';
+  }
+});
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); modalImg.src=''; } });
+
+/* -------------------- Particles (soft) -------------------- */
+(function createParticles(){
+  const colors = ['rgba(255,182,193,0.14)','rgba(255,201,221,0.10)','rgba(255,239,245,0.08)'];
+  const count = 10;
+  for(let i=0;i<count;i++){
+    const el = document.createElement('div');
+    el.className = 'particle';
+    const size = 6 + Math.random()*36;
+    el.style.width = el.style.height = `${size}px`;
+    el.style.left = `${Math.random()*100}vw`;
+    el.style.top = `${Math.random()*100}vh`;
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.zIndex = 0;
+    document.body.appendChild(el);
+    const dur = 7000 + Math.random()*12000;
+    el.animate([{transform:'translateY(0) scale(1)', opacity:0.9},{transform:`translateY(-${20+Math.random()*220}px) scale(1.1)`, opacity:0.15}],{duration:dur, iterations:Infinity, direction:'alternate', easing:'ease-in-out'});
+  }
+})();
+
+/* -------------------- Floating hearts (click to spawn) -------------------- */
+function spawnHeart(x,y){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.style.left = x + 'px';
+  h.style.top = y + 'px';
+  h.textContent = '💗';
+  document.body.appendChild(h);
+  h.animate([{transform:'translateY(0) scale(1)', opacity:1},{transform:'translateY(-160px) scale(1.2)', opacity:0}],{duration:1600,easing:'cubic-bezier(.2,.9,.3,1)'});
+  setTimeout(()=>h.remove(),1700);
+}
+document.addEventListener('click', (e)=>{
+  // spawn subtle heart when clicking inside main area
+  const rect = document.getElementById('app').getBoundingClientRect();
+  if(e.clientX > rect.left && e.clientX < rect.right) spawnHeart(e.clientX, e.clientY);
+});
+
+/* -------------------- Sticker float animation (GIPHY images) -------------------- */
+(function animateStickers(){
+  const s1 = document.getElementById('stk1');
+  const s2 = document.getElementById('stk2');
+  const s3 = document.getElementById('stk3');
+  function float(el, delay, dur){
+    el.animate([
+      { transform: `translateY(0px) translateX(0px)`, opacity:0 },
+      { transform: `translateY(-40vh) translateX(${(Math.random()*20-10)}px)`, opacity:1 },
+      { transform: `translateY(-98vh) translateX(${(Math.random()*40-20)}px)`, opacity:0 }
+    ], { duration: dur, iterations: Infinity, delay: delay, easing:'ease-in-out' });
+    // horizontal bob
+    el.animate([{ transform:'translateX(0)'},{ transform:'translateX(6px)'},{ transform:'translateX(0)'}],{ duration: 2400 + Math.random()*1400, iterations: Infinity });
+  }
+  float(s1, 0, 12000 + Math.random()*8000);
+  float(s2, 1800, 12000 + Math.random()*8000);
+  float(s3, 3600, 12000 + Math.random()*8000);
+})();
+
+/* -------------------- sparkle cursor trail -------------------- */
+(function sparkle(){
+  let last=0;
+  document.addEventListener('mousemove', e=>{
+    const now = Date.now();
+    if(now - last < 25) return;
+    last = now;
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    document.body.appendChild(s);
+    s.animate([{opacity:1, transform:'scale(1)'},{opacity:0, transform:'scale(1.8)'}],{duration:700,easing:'cubic-bezier(.2,.9,.3,1)'});
+    setTimeout(()=> s.remove(),800);
+  });
+})();
+
+/* -------------------- image error fallback -------------------- */
+document.querySelectorAll('.gallery-grid img').forEach(img=>{
+  img.addEventListener('error', ()=>{
+    img.style.background = '#fff1f6';
+    img.src = img.getAttribute('data-full');
+  });
+});
+
+/* Accessibility: ensure reduced-motion respect */
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(prefersReduced){
+  // stop animations if user prefers reduced motion
+  document.querySelectorAll('*').forEach(el=>{
+    el.style.animationDuration = '0s';
+    el.style.transitionDuration = '0s';
+  });
+}
+</script>
+</body>
+</html>
